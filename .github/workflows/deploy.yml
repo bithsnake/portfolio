@@ -1,0 +1,41 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Pages serves the gh-pages branch (the same branch angular-cli-ghpages used
+# to push to by hand), so the job only needs to write to that branch.
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The site lives at bithsnake.github.io/portfolio/, not at the domain root.
+      - run: npx ng build --base-href /portfolio/
+
+      # GitHub Pages has no SPA fallback; serving index.html as 404.html keeps
+      # deep links working, as angular-cli-ghpages did.
+      - run: cp dist/portfolio/browser/index.html dist/portfolio/browser/404.html
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: dist/portfolio/browser
+          commit_message: "deploy: ${{ github.sha }}"
