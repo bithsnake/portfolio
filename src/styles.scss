@@ -5,36 +5,57 @@
 @import "primeicons/primeicons.css";
 
 /* ---------- Design tokens ----------
-   Light is the base; html.theme-dark overrides. One accent colour only:
-   the page should read as typography and whitespace, not effects. */
+   Light is the base; html.theme-dark overrides. The page is built from
+   full-width colour bands (white, grey, ink, blue) and solid colour tiles,
+   the way modern product sites are: the colour lives in blocks, not in
+   gradients or glows. Sections re-declare these tokens to become a band. */
 :root {
   --bg: #ffffff;
   --bg-elevated: #ffffff;
-  --surface: #f6f7f9;
-  --surface-2: #eceef2;
-  --text: #16181d;
-  --text-muted: #5f6672;
-  --border: #e4e6eb;
-  --border-strong: #d3d6dd;
-  --accent: #2557d6;
-  --success: #1f8a4c;
-  --nav-bg: rgba(255, 255, 255, 0.85);
-  --radius: 14px;
-  --radius-sm: 10px;
+  --surface: #f2f2f2;
+  --surface-2: #e6e6e6;
+  --text: #0a0a0a;
+  --text-muted: #555658;
+  --border: #e4e4e4;
+  --border-strong: #cfcfcf;
+  --accent: #1f6bff;
+  --accent-soft: #c9dcff;
+  --highlight: #ff5a1f;
+  --ink: #131518;
+  --success: #16a34a;
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
 }
 
 html.theme-dark {
-  --bg: #111317;
-  --bg-elevated: #171a1f;
-  --surface: #1b1e24;
-  --surface-2: #252931;
-  --text: #eceef2;
-  --text-muted: #9aa1ad;
-  --border: #262a31;
-  --border-strong: #343944;
-  --accent: #7ea2ff;
-  --success: #4cc283;
-  --nav-bg: rgba(17, 19, 23, 0.85);
+  --bg: #0b0c0e;
+  --bg-elevated: #16181c;
+  --surface: #131518;
+  --surface-2: #1e2126;
+  --text: #f2f2f2;
+  --text-muted: #9a9ca1;
+  --border: #23262b;
+  --border-strong: #33373e;
+  --accent: #4d8bff;
+  --accent-soft: #1d2c4d;
+  --nav-bg: rgba(11, 12, 14, 0.82);
+}
+
+/* A dark band: drop it on any section to flip its colours. */
+.band-ink {
+  --bg: var(--ink);
+  --bg-elevated: #1c1f24;
+  --surface: #1c1f24;
+  --surface-2: #262a30;
+  --text: #f2f2f2;
+  --text-muted: #9a9ca1;
+  --border: #262a30;
+  --border-strong: #3a3f47;
+  background: var(--bg);
+  color: var(--text);
 }
 
 html {
@@ -44,13 +65,7 @@ html {
 
 body {
   margin: 0;
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -58,55 +73,65 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: var(--accent-soft);
 }
 
 /* ---------- Layout primitives ---------- */
 .wrap {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1344px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(20px, 4vw, 48px);
 }
 
 .section {
-  padding: clamp(64px, 9vw, 112px) 0;
+  padding: clamp(80px, 11vw, 144px) 0;
 }
 
 .eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
 }
 
+/* Large, medium weight, tightly tracked. The second line of a heading is
+   an <em>, shown in grey rather than italic. */
 .display {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(3rem, 8vw, 6.25rem);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   color: var(--text);
   margin: 0;
 }
 
+.display em,
+.headline em {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
 .headline {
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
-  line-height: 1.15;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   color: var(--text);
   margin: 0;
 }
 
 .lede {
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-  line-height: 1.65;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
   color: var(--text-muted);
-  max-width: 42rem;
-  margin: 1.25rem 0 0;
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
 }
 
 .text-muted {
@@ -121,64 +146,64 @@ body {
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 8px;
+  gap: 0.55rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 1rem;
   text-decoration: none;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--text);
   color: var(--text);
-  background: var(--bg-elevated);
+  background: transparent;
   cursor: pointer;
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 
   &:hover {
-    background: var(--surface);
+    background: var(--text);
+    color: var(--bg);
   }
 }
 
 .pill-primary {
-  border-color: var(--text);
   color: var(--bg);
   background: var(--text);
 
   &:hover {
-    background: color-mix(in srgb, var(--text) 85%, var(--bg));
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
   }
 }
 
 .chip {
   display: inline-flex;
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   color: var(--text-muted);
   background: var(--surface);
-  border: 1px solid var(--border);
 }
 
 .card {
   position: relative;
   border-radius: var(--radius);
   background: var(--bg-elevated);
-  border: 1px solid var(--border);
   overflow: hidden;
 }
 
 /* ---------- Scroll reveal (driven by RevealDirective) ----------
    The pending class is only added in the browser, so server-rendered
-   HTML is fully visible without JavaScript. Kept short and small so it
-   reads as a settle, not an effect. */
+   HTML is fully visible without JavaScript. */
 .reveal-pending {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(16px);
   transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
+    opacity 0.6s ease,
+    transform 0.6s ease;
 }
 
 .reveal-pending.reveal-in {
@@ -191,7 +216,7 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 999px;
 }
 
 .sr-only {

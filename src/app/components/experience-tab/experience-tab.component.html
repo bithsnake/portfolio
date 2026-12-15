@@ -4,7 +4,7 @@
     <span class="eyebrow" reveal>{{ "experience.eyebrow" | translate }}</span>
     <h2 class="display" reveal [revealDelay]="60">
       {{ "experience.title1" | translate }}<br />
-      <span class="subtle">{{ "experience.title2" | translate }}</span>
+      <em>{{ "experience.title2" | translate }}</em>
     </h2>
 
     <div class="role" reveal [revealDelay]="120">
@@ -41,42 +41,34 @@
       <h3 class="headline" reveal>{{ "experience.cases.title" | translate }}</h3>
     </div>
 
-    <div class="cases">
+    <ol class="cases">
       @for (study of caseStudies; track study.key; let i = $index) {
-        <article
-          class="card case"
-          [class.case-featured]="study.featured"
-          reveal
-          [revealDelay]="(i % 2) * 90"
-        >
-
-          <div class="case-head">
-            <span class="case-icon" aria-hidden="true"><i [class]="study.icon"></i></span>
-            <span class="area">
-              {{ "experience.areas." + study.area | translate }}
-            </span>
+        <li class="case" reveal>
+          <div class="case-side">
+            <span class="case-num">{{ (i + 1).toString().padStart(2, "0") }}</span>
+            <h4 class="case-title">
+              {{ "experience.cases." + study.key + ".title" | translate }}
+            </h4>
+            <span class="area">{{ "experience.areas." + study.area | translate }}</span>
           </div>
-          <h4 class="case-title">
-            {{ "experience.cases." + study.key + ".title" | translate }}
-          </h4>
-          <p class="case-summary">
-            {{ "experience.cases." + study.key + ".summary" | translate }}
-          </p>
-          <ul class="case-points">
-            @for (point of points; track point) {
-              <li>
-                <span>{{ "experience.cases." + study.key + "." + point | translate }}</span>
-              </li>
-            }
-          </ul>
-          <ul class="case-stack" [attr.aria-label]="'experience.stackLabel' | translate">
-            @for (tech of study.stack; track tech) {
-              <li class="chip">{{ tech }}</li>
-            }
-          </ul>
-        </article>
+          <div class="case-body">
+            <p class="case-summary">
+              {{ "experience.cases." + study.key + ".summary" | translate }}
+            </p>
+            <ul class="case-points">
+              @for (point of points; track point) {
+                <li>{{ "experience.cases." + study.key + "." + point | translate }}</li>
+              }
+            </ul>
+            <ul class="case-stack" [attr.aria-label]="'experience.stackLabel' | translate">
+              @for (tech of study.stack; track tech) {
+                <li class="chip">{{ tech }}</li>
+              }
+            </ul>
+          </div>
+        </li>
       }
-    </div>
+    </ol>
 
     <!-- Skills -->
     <div class="block-head">

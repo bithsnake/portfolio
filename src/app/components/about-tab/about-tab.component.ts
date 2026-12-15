@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { PixelRainDirective } from '../../shared/pixel-rain.directive';
 
 @Component({
   selector: 'app-about-tab',
-  imports: [TranslateModule, RevealDirective],
+  imports: [TranslateModule, RevealDirective, PixelRainDirective],
   templateUrl: './about-tab.component.html',
   styleUrl: './about-tab.component.scss',
 })

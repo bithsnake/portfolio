@@ -4,9 +4,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
 
 type CaseStudy = {
   key: string;
-  icon: string;
   area: 'backend' | 'cloud' | 'data' | 'fullstack' | 'tooling';
-  featured?: boolean;
   stack: string[];
 };
 
@@ -30,50 +28,41 @@ export class ExperienceTabComponent {
   readonly caseStudies: CaseStudy[] = [
     {
       key: 'realtime',
-      icon: 'fa-solid fa-tower-broadcast',
       area: 'backend',
-      featured: true,
       stack: ['WebSockets', 'Server-Sent Events', 'Node.js', 'Express', 'Redux Toolkit'],
     },
     {
       key: 'services',
-      icon: 'fa-solid fa-server',
       area: 'backend',
       stack: ['Node.js', 'TypeScript', 'Fastify', 'PostgreSQL', 'Prisma', 'Docker'],
     },
     {
       key: 'cloud',
-      icon: 'fa-solid fa-cloud-arrow-up',
       area: 'cloud',
       stack: ['Kubernetes', 'AWS', 'GitOps', 'Infrastructure as code', 'Observability'],
     },
     {
       key: 'integrations',
-      icon: 'fa-solid fa-plug',
       area: 'backend',
       stack: ['REST', 'Webhooks', 'Push notifications', 'Scheduled jobs'],
     },
     {
       key: 'product',
-      icon: 'fa-solid fa-mobile-screen',
       area: 'fullstack',
       stack: ['React', 'TypeScript', 'Redux Toolkit', 'REST', 'WebSockets'],
     },
     {
       key: 'tools',
-      icon: 'fa-solid fa-sliders',
       area: 'fullstack',
       stack: ['Next.js', 'React', 'Headless CMS', 'Node.js', 'PostgreSQL'],
     },
     {
       key: 'analytics',
-      icon: 'fa-solid fa-chart-line',
       area: 'data',
       stack: ['Product analytics', 'Session Replay', 'Feature flags', 'GDPR'],
     },
     {
       key: 'dx',
-      icon: 'fa-solid fa-book-open',
       area: 'tooling',
       stack: ['AI-assisted development', 'Playwright', 'Vitest', 'Documentation'],
     },

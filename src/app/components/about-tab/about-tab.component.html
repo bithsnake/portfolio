@@ -5,7 +5,7 @@
       <span class="eyebrow" reveal>{{ "about.hero.eyebrow" | translate }}</span>
       <h1 class="display" reveal [revealDelay]="60">
         {{ "about.hero.line1" | translate }}<br />
-        <span class="subtle">{{ "about.hero.line2" | translate }}</span>
+        <em>{{ "about.hero.line2" | translate }}</em>
       </h1>
       <p class="lede" reveal [revealDelay]="120">
         {{ "about.hero.lede" | translate }}
@@ -27,8 +27,13 @@
     </div>
 
     <figure class="portrait" reveal [revealDelay]="120">
-      <img src="portfolio_pic.png" [alt]="'about.portraitAlt' | translate" />
-      <figcaption>{{ "about.hero.badge" | translate }}</figcaption>
+      <div class="portrait-frame" pixelRain>
+        <img src="portfolio_pic.png" [alt]="'about.portraitAlt' | translate" />
+      </div>
+      <figcaption>
+        <span class="live-dot" aria-hidden="true"></span>
+        {{ "about.hero.badge" | translate }}
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -36,7 +41,7 @@
 <!-- Statement + stack -->
 <section class="section overview">
   <div class="wrap overview-grid">
-    <p class="statement" reveal>{{ "about.statement" | translate }}</p>
+    <p class="statement headline" reveal>{{ "about.statement" | translate }}</p>
 
     <div reveal [revealDelay]="80">
       <h2 class="overview-title">{{ "about.glance.title" | translate }}</h2>
