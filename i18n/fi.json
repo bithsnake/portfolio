@@ -5,8 +5,7 @@
     "nav": {
       "about": "Minusta",
       "experience": "Kokemus",
-      "game": "Peli",
-      "projects": "Projektit"
+      "game": "Peli"
     },
     "theme": {
       "switchToLight": "Vaihda vaaleaan tilaan",
@@ -27,13 +26,12 @@
       "eyebrow": "Full stack -kehittäjä · Pelintekijä",
       "line1": "Kimmo Savilampi.",
       "line2": "Tietokannasta pikseliin.",
-      "lede": "Rakennan digitaalista terveydenhuoltoa doktor.se:ssä — reaaliaikaisia potilassovelluksia, Node.js-palveluita, PostgreSQL:ää ja Kubernetesia AWS:ssä. Omistan ominaisuudet ensimmäisestä luonnoksesta palvelimeen asti, ja olen julkaissut oman pelini Steamissa.",
+      "lede": "Rakennan digitaalista terveydenhuoltoa doktor.se:llä — potilassovelluksia, niiden taustapalveluita ja pilvialustaa, jolla ne toimivat. Omistan ominaisuudet ensimmäisestä luonnoksesta tuotantoon, ja olen julkaissut oman pelin Steamissa.",
       "ctaWork": "Katso työni",
       "badge": "Rakentamassa doktor.se:ssä"
     },
     "statement": "En pysähdy omaan kerrokseeni. Seuraan ongelmaa käyttöliittymän, rajapinnan, tietokannan ja pilven läpi — kunnes se on oikeasti ratkaistu.",
     "glance": {
-      "eyebrow": "Lyhyesti",
       "title": "Yksi kehittäjä. Koko pino."
     },
     "layers": {
@@ -44,26 +42,10 @@
       "cloud": "Pilvi — Kubernetes, AWS, GitOps"
     },
     "tiles": {
-      "stack": {
-        "title": "Oikeasti full stack",
-        "text": "Ominaisuuden jokainen kerros saman ihmisen rakentamana ja omistamana — mikään ei katoa tiimien väliin."
-      },
-      "realtime": {
-        "title": "Reaaliaikainen alusta asti",
-        "text": "Live-päivitykset WebSocketeilla ja Server-Sent Eventsillä, rakennettu kestämään katkenneet yhteydet."
-      },
-      "game": {
-        "title": "Julkaistu peli Steamissa",
-        "text": "Aria Disconnect — suunnittelu, koodi, grafiikka ja musiikki ideasta kauppasivuun.",
-        "cta": "Katso Steamissa"
-      },
-      "commits": "committia ensimmäisten viiden kuukauden aikana doktor.se:ssä",
-      "codebases": "koodikantaa webissä, backendissä ja infrassa",
       "langs": {
         "title": "Työkieleni"
       }
-    },
-    "techLabel": "Teknologiat, joilla työskentelen"
+    }
   },
   "experience": {
     "eyebrow": "Kokemus",
@@ -78,15 +60,15 @@
     },
     "stats": {
       "codebases": {
-        "value": "15+",
+        "value": "20+",
         "label": "koodikantaa, joihin olen osallistunut"
       },
       "commits": {
-        "value": "400+",
+        "value": "600+",
         "label": "toimitettua committia"
       },
       "services": {
-        "value": "6",
+        "value": "10+",
         "label": "backend-palvelua, joissa olen työskennellyt"
       },
       "layers": {
@@ -99,7 +81,8 @@
       "cloud": "Pilvi",
       "frontend": "Frontend",
       "data": "Data",
-      "fullstack": "Full stack"
+      "fullstack": "Full stack",
+      "tooling": "Työkalut"
     },
     "cases": {
       "eyebrow": "Valittuja töitä",
@@ -111,54 +94,54 @@
         "p2": "Rakensin Node.js-WebSocket-palvelimen (ws + Express), jossa on broadcast-chat, reaaliaikainen läsnäolo ja uloskirjautumisilmoitukset.",
         "p3": "Valitsin Server-Sent Eventsin sydämenlyönneillä ja automaattisella uudelleenyhdistämisellä palveluun, joka nukkuu käyttämättömänä — ja dokumentoin, miksi se voittaa WebSocketit siinä."
       },
-      "auth": {
-        "title": "Autentikointipalvelu alusta asti",
-        "summary": "Itsenäinen Node.js-palvelu, joka hallitsee tilit, kirjautumisen ja reaaliaikaisen yhteistyön sisäisellä hallinta-alustalla.",
-        "p1": "Fastify vastausskeemoilla, joten salasanatiivisteet eivät voi koskaan vahingossa vuotaa rajapinnasta.",
-        "p2": "Allekirjoitetut, vanhenevat tokenit, scrypt-salasanatiivisteet ja varmennetut webhook-allekirjoitukset.",
-        "p3": "Siirsin tilit levyllä olevasta tiedostosta PostgreSQL:ään — ja korjasin katoavat käyttäjät, kun sovellus pyöri useassa kontissa."
+      "services": {
+        "title": "Taustapalvelut alusta asti",
+        "summary": "Uusia Node.js-palveluita, jotka olen suunnitellut, rakentanut ja julkaissut — tietomallista konttiin, jossa niitä ajetaan.",
+        "p1": "Tyypitetyt, skeemavalidoidut rajapinnat, joissa vastauksen muoto määritellään etukäteen.",
+        "p2": "Relaatiotietomallit versioiduilla migraatioilla ja testeillä oikeaa tietokantaa vasten.",
+        "p3": "Kontitettu ensimmäisestä päivästä, ja paikalliset ympäristöt vastaavat tuotantoa."
       },
       "cloud": {
-        "title": "Pilvi ja infrastruktuuri",
-        "summary": "Siirsin julkisen doktor.se-sivuston Kubernetesiin ja rakensin sen ympärille AWS-infrastruktuurin koodina.",
-        "p1": "Siirto AWS EKS:ään GitOps-julkaisuilla Fluxin kautta — Git päättää, mitä tuotannossa pyörii.",
-        "p2": "AWS CDK -pinot Lambda-funktioilla ja varmennettu sähköpostidomain SES:ssä.",
-        "p3": "Ajonaikainen konfiguraatio ja tietoturvaskannausten korjaukset, jotta yksi konttikuva toimii turvallisesti kaikissa ympäristöissä."
+        "title": "Pilvi ja alusta",
+        "summary": "Kuormien siirtäminen Kubernetesiin ja niiden pitäminen havainnoitavina siellä.",
+        "p1": "Siirsin verkkosovelluksen Kubernetesiin GitOps-julkaisuilla — Git päättää, mitä ajetaan.",
+        "p2": "Infrastruktuuri koodina palvelimettomille funktioille, viestinnälle ja konfiguraatiolle.",
+        "p3": "Kojelaudat, lokit ja hälytykset, jotta ongelmat löytyvät ennen kuin käyttäjät ilmoittavat niistä."
       },
-      "services": {
-        "title": "Mikropalvelut ja rajapinnat",
-        "summary": "Työtä useissa Node.js-palveluissa mikropalveluarkkitehtuurissa — SQL:stä API-gatewayhin.",
-        "p1": "Klinikoiden vapaiden aikojen rajapinta SQL-kyselyineen ja testeineen varauspalvelussa.",
-        "p2": "Tekstiviestit ja transaktionaalinen sähköposti: API-reitit, pohjat ja työkalu, jolla kumppaniapteekit voivat viestiä potilaille.",
-        "p3": "Palvelinpuolen feature flagit ja tuotedata, joka kulkee palvelusta hallintapaneeliin ja potilassovellukseen."
+      "integrations": {
+        "title": "Integraatiot ulkoisiin palveluihin",
+        "summary": "Alustan yhdistäminen ulkoisiin kumppaneihin ja palveluihin — luotettavasti ja selkeällä virheenkäsittelyllä.",
+        "p1": "Asiakasviestinnän ja sitoutumisen tapahtumat lähetetään sovelluksista.",
+        "p2": "Push-ilmoitusten toimitus, mukaan lukien vanhentuneiden laitetunnisteiden siivous.",
+        "p3": "Sijainti- ja aukioloaikatietojen synkronointi ulkoisten palveluntarjoajien kanssa."
       },
-      "admin": {
-        "title": "Rokotusten hallinta-alusta",
-        "summary": "Sisäinen työkalu, jolla henkilökunta pyörittää valtakunnallista rokotuspalvelua — rakennettu headless-CMS:n päälle.",
-        "p1": "Toimittajat hallitsevat klinikoita, hintoja ja kampanjoita massamuokkauksella ja kuvien latauksella.",
-        "p2": "Konfliktien tunnistus, kun kaksi ihmistä muokkaa samaa klinikkaa, ja skeemavalidointi ennen jokaista tallennusta.",
-        "p3": "Automaatio: kampanjat vanhenevat itsestään, aukioloajat synkronoituvat ja klinikat tuodaan massana taulukoista."
+      "product": {
+        "title": "Potilassovelluksen ominaisuudet",
+        "summary": "Ominaisuuksia, joita potilaat käyttävät päivittäin — verkkosovelluksessa, rajapinnassa ja taustajärjestelmässä.",
+        "p1": "Ajanvarauspolut ja varauskortit, joista potilas näkee olennaisen yhdellä silmäyksellä.",
+        "p2": "Sovelluksen sisäinen viestilaatikko, jonka lukemattomien määrä päivittyy reaaliajassa.",
+        "p3": "Terveystarkastusten tilauspolut tuotteiden lajittelulla ja suodatuksella."
       },
-      "inbox": {
-        "title": "Sovelluksen postilaatikko alusta loppuun",
-        "summary": "Uusi postilaatikko potilassovellukseen API-asiakkaasta näkymiin ja live-päivityksiin.",
-        "p1": "Postilaatikkonäkymät lukemattomien merkillä, monivalinnalla ja poistolla.",
-        "p2": "Lukemattomien määrä päivittyy livenä, kun varaustapahtumia saapuu WebSocketien kautta.",
-        "p3": "Korjasin CORS-preflightin API-gatewayssa, jotta verkkosovellus tavoitti uuden palvelun."
+      "tools": {
+        "title": "Sisäiset työkalut",
+        "summary": "Hallintatyökaluja, joihin henkilöstö luottaa päivittäin, rakennettu headless CMS:n ja omien palveluiden päälle.",
+        "p1": "Massamuokkaus, kuvien lataus ja validointi ennen jokaista tallennusta.",
+        "p2": "Ristiriitojen tunnistus, kun kaksi ihmistä muokkaa samaa tietuetta.",
+        "p3": "Automaatiota, joka poistaa käsityötä — vanhenevat sisällöt, ajastetut synkronoinnit, tuonnit taulukoista."
       },
       "analytics": {
         "title": "Tietosuoja edellä tehty analytiikka",
         "summary": "Tuoteanalytiikka ja istuntotallennus potilaan hoitopolussa — paljastamatta arkaluonteisia terveystietoja.",
         "p1": "Tapahtumaseuranta monivaiheisessa hoitopolussa.",
         "p2": "Istuntotallennus, joka peittää tekstin ja estää kuvat, videot ja lataukset.",
-        "p3": "Etäohjattu käyttöönotto feature flageilla, valmisteltu tietosuoja- ja juridista tarkastusta varten."
+        "p3": "Etähallittu käyttöönotto feature flagien avulla."
       },
-      "media": {
-        "title": "Monipuolinen media keskusteluissa",
-        "summary": "Potilaat voivat lähettää videoita ja katsoa mediaa koko näytöllä keskusteluissa hoitohenkilökunnan kanssa.",
-        "p1": "Videotuki latauskomponentissa.",
-        "p2": "Kuvien ja videoiden koko näytön esikatselu pyyhkäisyllä ja nuolinavigoinnilla.",
-        "p3": "Näppäimistöllä ja ruudunlukijalla toimivat ohjaimet."
+      "dx": {
+        "title": "Kehittäjäkokemus",
+        "summary": "Seuraava muutos nopeammin ja turvallisemmin — minulle ja muulle tiimille.",
+        "p1": "Kirjoitetut oppaat ja toimintamallit palveluille ja työnkuluille.",
+        "p2": "Skriptatut näyttötallenteet ominaisuuksista pull requesteja ja demoja varten.",
+        "p3": "Tekoälyavusteinen kehitys selkein katselmointi-, testaus- ja varmennustavoin."
       }
     },
     "skills": {
@@ -232,23 +215,9 @@
     "eyebrow": "Minun pelini",
     "cta": "Hanki Steamista"
   },
-  "projects": {
-    "title": "Muuta, mitä olen tehnyt.",
-    "subtitle": "Pienempiä kokeiluja ja selainpelejä — pelattavissa suoraan tässä.",
-    "desktopOnly": "Tämä projekti toimii vain tietokoneella.",
-    "viewOnGithub": "Näytä GitHubissa",
-    "spinMaster": {
-      "title": "Spin Master",
-      "description": "Nopea, arcade-tyylinen spinner-peli yksinkertaisilla ohjauksilla. Rakennettu Pixi.js:llä",
-      "iframeTitle": "Spin Master -live-demo"
-    },
-    "eyebrow": "Sivuprojektit",
-    "play": "Pelaa"
-  },
   "footer": {
     "copyright": "© {{year}} Kimmo Savilampi. Kaikki oikeudet pidätetään.",
-    "title1": "Rakennetaan",
-    "title2": "jotain hienoa.",
+    "title": "Let's cook.",
     "cta": "Ota yhteyttä LinkedInissä"
   }
 }
