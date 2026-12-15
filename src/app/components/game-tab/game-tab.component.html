@@ -1,21 +1,20 @@
-<section class="game">
-  <!-- Full-bleed banner -->
-  <div class="banner">
-    <div class="banner-img" style="--img: url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1269910/ss_84f281dba17b2667fb7c433ea52c30d895952543.1920x1080.jpg)" aria-hidden="true"></div>
-    <div class="wrap banner-copy">
-      <span class="eyebrow eyebrow-light" reveal>{{ "game.eyebrow" | translate }}</span>
-      <h2 class="banner-title" reveal [revealDelay]="60">
+<section class="section game">
+  <div class="wrap">
+    <span class="eyebrow" reveal>{{ "game.eyebrow" | translate }}</span>
+    <div class="banner" reveal [revealDelay]="60">
+      <div class="banner-img" style="--img: url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1269910/ss_84f281dba17b2667fb7c433ea52c30d895952543.1920x1080.jpg)" aria-hidden="true"></div>
+      <h2 class="banner-title">
         <img class="banner-logo" src="aria_disconnect_header.jpg" alt="Aria Disconnect" />
       </h2>
-      <p class="banner-lede" reveal [revealDelay]="120">
-        {{ gameDescriptionKey() | translate }}
-      </p>
-      <div class="banner-ctas" reveal [revealDelay]="180">
-        <a [href]="steamUrl" target="_blank" rel="noopener noreferrer" class="pill pill-primary">
-          <i class="fa-brands fa-steam" aria-hidden="true"></i>
-          {{ "game.cta" | translate }}
-        </a>
-      </div>
+    </div>
+    <p class="lede" reveal [revealDelay]="120">
+      {{ gameDescriptionKey() | translate }}
+    </p>
+    <div class="banner-ctas" reveal [revealDelay]="180">
+      <a [href]="steamUrl" target="_blank" rel="noopener noreferrer" class="pill pill-primary">
+        <i class="fa-brands fa-steam" aria-hidden="true"></i>
+        {{ "game.cta" | translate }}
+      </a>
     </div>
   </div>
 

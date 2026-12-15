@@ -7,7 +7,7 @@
       name="description"
       content="Portfolio of Kimmo Savilampi, a full stack developer and game creator building modern web apps and indie games."
     />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       property="og:title"
       content="Kimmo Savilampi | Full Stack Developer & Game Creator"
@@ -39,14 +39,8 @@
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          // Dark is the default look; light only when chosen or preferred by the OS.
-          var isDark = stored
-            ? stored === "dark"
-            : !(
-                window.matchMedia &&
-                window.matchMedia("(prefers-color-scheme: light)").matches
-              );
-          if (isDark) {
+          // Light is the default look; dark only when the visitor picked it.
+          if (stored === "dark") {
             document.documentElement.classList.add("theme-dark");
           }
         } catch (e) {}

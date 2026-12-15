@@ -5,64 +5,36 @@
 @import "primeicons/primeicons.css";
 
 /* ---------- Design tokens ----------
-   Light is the base; html.theme-dark overrides. The --app-* names are kept
-   because PrimeNG overrides and older component styles still read them. */
+   Light is the base; html.theme-dark overrides. One accent colour only:
+   the page should read as typography and whitespace, not effects. */
 :root {
-  --bg: #fbfbfd;
+  --bg: #ffffff;
   --bg-elevated: #ffffff;
-  --surface: #f5f5f7;
-  --surface-2: #ebebf0;
-  --text: #1d1d1f;
-  --text-muted: #6e6e73;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.14);
-  --accent: #7c3aed;
-  --accent-2: #db2777;
-  --accent-3: #f97316;
-  --success: #16a34a;
-  --brand-gradient: linear-gradient(
-    100deg,
-    #7c3aed 0%,
-    #db2777 55%,
-    #f97316 100%
-  );
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 20px 40px -24px rgba(0, 0, 0, 0.18);
-  --nav-bg: rgba(251, 251, 253, 0.72);
-  --radius: 28px;
-  --radius-sm: 16px;
-
-  --app-bg: var(--bg);
-  --app-surface: var(--bg-elevated);
-  --app-header-bg: var(--surface);
-  --app-text: var(--text);
-  --app-text-muted: var(--text-muted);
-  --app-accent: var(--accent);
-  --app-accent-soft: var(--accent-2);
-  --app-accent-2: var(--accent-2);
-  --app-border: var(--border);
+  --surface: #f6f7f9;
+  --surface-2: #eceef2;
+  --text: #16181d;
+  --text-muted: #5f6672;
+  --border: #e4e6eb;
+  --border-strong: #d3d6dd;
+  --accent: #2557d6;
+  --success: #1f8a4c;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --radius: 14px;
+  --radius-sm: 10px;
 }
 
 html.theme-dark {
-  --bg: #000000;
-  --bg-elevated: #0e0e12;
-  --surface: #121217;
-  --surface-2: #1c1c23;
-  --text: #f5f5f7;
-  --text-muted: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --accent: #a78bfa;
-  --accent-2: #f472b6;
-  --accent-3: #fb923c;
-  --success: #4ade80;
-  --brand-gradient: linear-gradient(
-    100deg,
-    #a78bfa 0%,
-    #f472b6 55%,
-    #fb923c 100%
-  );
-  --card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
-  --nav-bg: rgba(0, 0, 0, 0.6);
+  --bg: #111317;
+  --bg-elevated: #171a1f;
+  --surface: #1b1e24;
+  --surface-2: #252931;
+  --text: #eceef2;
+  --text-muted: #9aa1ad;
+  --border: #262a31;
+  --border-strong: #343944;
+  --accent: #7ea2ff;
+  --success: #4cc283;
+  --nav-bg: rgba(17, 19, 23, 0.85);
 }
 
 html {
@@ -79,65 +51,61 @@ body {
     "Segoe UI",
     Roboto,
     sans-serif;
-  font-feature-settings: "ss01", "cv11";
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 /* ---------- Layout primitives ---------- */
 .wrap {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 .section {
-  padding: clamp(80px, 12vw, 160px) 0;
+  padding: clamp(64px, 9vw, 112px) 0;
 }
 
 .eyebrow {
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
 }
 
 .display {
-  font-size: clamp(2.5rem, 6.5vw, 5.25rem);
-  line-height: 1.02;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text);
   margin: 0;
 }
 
 .headline {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  line-height: 1.06;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   color: var(--text);
   margin: 0;
 }
 
 .lede {
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  line-height: 1.55;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
   color: var(--text-muted);
-  max-width: 44rem;
+  max-width: 42rem;
   margin: 1.25rem 0 0;
 }
 
@@ -145,74 +113,51 @@ body {
   color: var(--text-muted) !important;
 }
 
-.text-body {
-  color: var(--text) !important;
+.subtle {
+  color: var(--text-muted);
 }
 
-.heading-accent {
-  color: var(--accent) !important;
-}
-
-.heading-accent-soft {
-  color: var(--accent-2) !important;
-}
-
-.gradient-text {
-  background: var(--brand-gradient);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  animation: gradient-shift 9s ease-in-out infinite;
-}
-
-/* ---------- Pills, chips, cards ---------- */
+/* ---------- Buttons, chips, cards ---------- */
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.8rem 1.4rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.98rem;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
   text-decoration: none;
   border: 1px solid var(--border-strong);
   color: var(--text);
-  background: transparent;
+  background: var(--bg-elevated);
   cursor: pointer;
   transition:
-    transform 0.25s ease,
-    background-color 0.25s ease,
-    box-shadow 0.25s ease;
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
-    transform: translateY(-2px);
     background: var(--surface);
   }
 }
 
 .pill-primary {
-  border-color: transparent;
-  color: #fff;
-  background: var(--brand-gradient);
-  background-size: 160% auto;
-  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent-2) 70%, transparent);
+  border-color: var(--text);
+  color: var(--bg);
+  background: var(--text);
 
   &:hover {
-    background: var(--brand-gradient);
-    background-position: right center;
-    box-shadow: 0 14px 36px -10px color-mix(in srgb, var(--accent-2) 80%, transparent);
+    background: color-mix(in srgb, var(--text) 85%, var(--bg));
   }
 }
 
 .chip {
   display: inline-flex;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text);
-  background: var(--surface-2);
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface);
   border: 1px solid var(--border);
 }
 
@@ -221,58 +166,19 @@ body {
   border-radius: var(--radius);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
   overflow: hidden;
-}
-
-/* Animated gradient border on hover. border-image ignores border-radius,
-   so the gradient is painted on a masked pseudo-element instead. */
-@property --glow-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.glow-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--glow-angle),
-    transparent 0deg,
-    var(--accent) 70deg,
-    var(--accent-2) 140deg,
-    var(--accent-3) 200deg,
-    transparent 260deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  animation: glow-spin 5s linear infinite;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.glow-border:hover::before,
-.glow-border.glow-on::before {
-  opacity: 1;
 }
 
 /* ---------- Scroll reveal (driven by RevealDirective) ----------
    The pending class is only added in the browser, so server-rendered
-   HTML is fully visible without JavaScript. */
+   HTML is fully visible without JavaScript. Kept short and small so it
+   reads as a settle, not an effect. */
 .reveal-pending {
   opacity: 0;
-  transform: translateY(40px) scale(0.98);
+  transform: translateY(12px);
   transition:
-    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.5s ease,
+    transform 0.5s ease;
 }
 
 .reveal-pending.reveal-in {
@@ -285,7 +191,16 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 999px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* ---------- PrimeNG integration ---------- */
@@ -303,23 +218,6 @@ button:focus-visible {
     height: auto !important;
     max-width: 100vw !important;
     max-height: 100vh !important;
-  }
-}
-
-/* ---------- Keyframes ---------- */
-@keyframes gradient-shift {
-  0%,
-  100% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
-  }
-}
-
-@keyframes glow-spin {
-  to {
-    --glow-angle: 360deg;
   }
 }
 

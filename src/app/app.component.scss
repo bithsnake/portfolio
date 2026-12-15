@@ -12,17 +12,17 @@ main > * {
   z-index: 50;
   border-bottom: 1px solid transparent;
   transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-/* The glass only appears once content scrolls under the bar, like Apple's
-   product pages; at the very top the hero reads edge to edge. */
+/* The bar only gets a background once content scrolls under it, so the
+   hero reads edge to edge at the top. */
 .nav-scrolled {
   background: var(--nav-bg);
   border-bottom-color: var(--border);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nav-inner {
@@ -34,33 +34,10 @@ main > * {
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
   text-decoration: none;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 650;
   letter-spacing: -0.01em;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: #fff;
-  background: var(--brand-gradient);
-}
-
-.brand-name {
-  display: none;
-
-  @media (min-width: 1024px) {
-    display: inline;
-  }
 }
 
 .nav-links {
@@ -76,23 +53,17 @@ main > * {
 
   a {
     display: block;
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--text-muted);
     text-decoration: none;
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease;
+    transition: color 0.15s ease;
 
-    &:hover {
-      color: var(--text);
-    }
-
+    &:hover,
     &.active {
       color: var(--text);
-      background: var(--surface-2);
     }
   }
 }
@@ -105,29 +76,26 @@ main > * {
 
 .segmented {
   display: flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  gap: 2px;
 
   button {
-    padding: 0.3rem 0.65rem;
+    padding: 0.3rem 0.5rem;
     border: 0;
-    border-radius: 999px;
+    border-radius: 6px;
     font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     color: var(--text-muted);
     background: transparent;
     cursor: pointer;
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease;
+
+    &:hover {
+      color: var(--text);
+    }
 
     &.on {
       color: var(--text);
-      background: var(--bg-elevated);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      background: var(--surface-2);
     }
   }
 }
@@ -135,16 +103,16 @@ main > * {
 .icon-btn {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
+  background: transparent;
+  color: var(--text-muted);
   cursor: pointer;
-  transition: transform 0.3s ease;
 
   &:hover {
-    transform: rotate(20deg);
+    color: var(--text);
+    background: var(--surface);
   }
 }

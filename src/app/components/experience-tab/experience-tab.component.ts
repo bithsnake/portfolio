@@ -5,7 +5,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
 type CaseStudy = {
   key: string;
   icon: string;
-  area: 'backend' | 'cloud' | 'frontend' | 'data' | 'fullstack';
+  area: 'backend' | 'cloud' | 'data' | 'fullstack' | 'tooling';
   featured?: boolean;
   stack: string[];
 };
@@ -36,46 +36,46 @@ export class ExperienceTabComponent {
       stack: ['WebSockets', 'Server-Sent Events', 'Node.js', 'Express', 'Redux Toolkit'],
     },
     {
-      key: 'auth',
-      icon: 'fa-solid fa-shield-halved',
+      key: 'services',
+      icon: 'fa-solid fa-server',
       area: 'backend',
-      stack: ['Node.js', 'TypeScript', 'Fastify', 'PostgreSQL'],
+      stack: ['Node.js', 'TypeScript', 'Fastify', 'PostgreSQL', 'Prisma', 'Docker'],
     },
     {
       key: 'cloud',
       icon: 'fa-solid fa-cloud-arrow-up',
       area: 'cloud',
-      stack: ['Kubernetes', 'AWS EKS', 'AWS CDK', 'Lambda', 'SES', 'Flux'],
+      stack: ['Kubernetes', 'AWS', 'GitOps', 'Infrastructure as code', 'Observability'],
     },
     {
-      key: 'services',
-      icon: 'fa-solid fa-diagram-project',
+      key: 'integrations',
+      icon: 'fa-solid fa-plug',
       area: 'backend',
-      stack: ['Node.js', 'SQL', 'REST', 'Feature flags', 'Microservices'],
+      stack: ['REST', 'Webhooks', 'Push notifications', 'Scheduled jobs'],
     },
     {
-      key: 'admin',
-      icon: 'fa-solid fa-syringe',
+      key: 'product',
+      icon: 'fa-solid fa-mobile-screen',
+      area: 'fullstack',
+      stack: ['React', 'TypeScript', 'Redux Toolkit', 'REST', 'WebSockets'],
+    },
+    {
+      key: 'tools',
+      icon: 'fa-solid fa-sliders',
       area: 'fullstack',
       stack: ['Next.js', 'React', 'Headless CMS', 'Node.js', 'PostgreSQL'],
-    },
-    {
-      key: 'inbox',
-      icon: 'fa-solid fa-envelope-open-text',
-      area: 'fullstack',
-      stack: ['React', 'Redux Toolkit', 'WebSockets', 'REST'],
     },
     {
       key: 'analytics',
       icon: 'fa-solid fa-chart-line',
       area: 'data',
-      stack: ['Amplitude', 'Session Replay', 'Feature flags', 'GDPR'],
+      stack: ['Product analytics', 'Session Replay', 'Feature flags', 'GDPR'],
     },
     {
-      key: 'media',
-      icon: 'fa-solid fa-photo-film',
-      area: 'frontend',
-      stack: ['React', 'TypeScript', 'Touch gestures', 'Accessibility'],
+      key: 'dx',
+      icon: 'fa-solid fa-book-open',
+      area: 'tooling',
+      stack: ['AI-assisted development', 'Playwright', 'Vitest', 'Documentation'],
     },
   ];
 
@@ -91,6 +91,7 @@ export class ExperienceTabComponent {
         { name: 'Fastify', level: 'advanced' },
         { name: 'Express', level: 'advanced' },
         { name: 'PostgreSQL / SQL', level: 'advanced' },
+        { name: 'Prisma', level: 'advanced' },
         { name: 'Microservices', level: 'advanced' },
         { name: 'Auth & security', level: 'advanced' },
         { name: '.NET / C#', level: 'advanced' },
@@ -129,6 +130,7 @@ export class ExperienceTabComponent {
         { name: 'AI-assisted development', level: 'expert' },
         { name: 'Observability', level: 'advanced' },
         { name: 'Vitest / Jest', level: 'advanced' },
+        { name: 'Playwright', level: 'advanced' },
         { name: 'Privacy by design', level: 'advanced' },
       ],
     },

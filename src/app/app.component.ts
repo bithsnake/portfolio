@@ -13,7 +13,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AboutTabComponent } from './components/about-tab/about-tab.component';
 import { ExperienceTabComponent } from './components/experience-tab/experience-tab.component';
 import { GameTabComponent } from './components/game-tab/game-tab.component';
-import { OtherProjectsTabComponent } from './components/other-projects-tab/other-projects-tab.component';
 import { FooterComponent } from './components/footer/footer.component';
 
 type LanguageCode = 'en' | 'sv' | 'fi' | 'uk';
@@ -25,14 +24,13 @@ type LanguageCode = 'en' | 'sv' | 'fi' | 'uk';
     AboutTabComponent,
     ExperienceTabComponent,
     GameTabComponent,
-    OtherProjectsTabComponent,
     FooterComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
-  readonly sections = ['about', 'experience', 'game', 'projects'] as const;
+  readonly sections = ['about', 'experience', 'game'] as const;
   readonly languages: LanguageCode[] = ['en', 'sv', 'fi', 'uk'];
   // 'uk' is the ISO code for Ukrainian, but "UK" reads as United Kingdom on a
   // button, so the switcher shows the country-style label instead.
@@ -51,7 +49,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   activeSection = signal<string>('about');
   language = signal<LanguageCode>('en');
-  isDarkMode = signal(true);
+  isDarkMode = signal(false);
   scrolled = signal(false);
   themeToggleKey = computed(() =>
     this.isDarkMode() ? 'app.theme.switchToLight' : 'app.theme.switchToDark',
@@ -138,9 +136,8 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     } catch {
       stored = null;
     }
-    // Dark is the default look; light only when chosen or preferred by the OS.
-    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    this.isDarkMode.set(stored ? stored === 'dark' : !prefersLight);
+    // Light is the default look; dark only when the visitor picked it.
+    this.isDarkMode.set(stored === 'dark');
     this.document.documentElement.classList.toggle('theme-dark', this.isDarkMode());
   }
 
